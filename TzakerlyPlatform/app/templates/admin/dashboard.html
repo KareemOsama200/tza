@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold mb-8">لوحة التحكم</h1>
+
+<div class="grid md:grid-cols-3 gap-6 mb-8">
+    <div class="card p-6 rounded-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-400">المستخدمين</p>
+                <p class="text-3xl font-bold text-[#00e676]">{{ stats.users }}</p>
+            </div>
+            <div class="text-4xl">👥</div>
+        </div>
+    </div>
+    
+    <div class="card p-6 rounded-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-400">المواد</p>
+                <p class="text-3xl font-bold text-[#00e676]">{{ stats.subjects }}</p>
+            </div>
+            <div class="text-4xl">📚</div>
+        </div>
+    </div>
+    
+    <div class="card p-6 rounded-lg">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-400">الدروس</p>
+                <p class="text-3xl font-bold text-[#00e676]">{{ stats.lessons }}</p>
+            </div>
+            <div class="text-4xl">🎥</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+    <a href="{{ url_for('admin.users') }}" class="card p-6 rounded-lg block hover:shadow-xl transition">
+        <h3 class="text-xl font-semibold mb-2">إدارة المستخدمين</h3>
+        <p class="text-gray-400">عرض وإدارة جميع المستخدمين</p>
+    </a>
+    
+    <a href="{{ url_for('admin.subjects') }}" class="card p-6 rounded-lg block hover:shadow-xl transition">
+        <h3 class="text-xl font-semibold mb-2">إدارة المواد</h3>
+        <p class="text-gray-400">إضافة وتعديل وحذف المواد</p>
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الدكاترة - {{ subject.name }}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <a href="{{ url_for('admin.subjects') }}" class="text-[#00e676] hover:underline">← العودة للمواد</a>
+    <a href="{{ url_for('admin.add_doctor', subject_id=subject.id) }}" class="btn-success px-6 py-2 rounded-lg">إضافة دكتور +</a>
+</div>
+
+<h1 class="text-4xl font-bold mb-4">{{ subject.name }}</h1>
+<h2 class="text-2xl font-semibold mb-8 text-gray-400">الدكاترة</h2>
+
+{% if subject.doctors %}
+    <div class="grid md:grid-cols-2 gap-6">
+        {% for doctor in subject.doctors %}
+            <div class="card p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3 text-[#00e676]">{{ doctor.name }}</h3>
+                <div class="flex gap-3">
+                    <a href="{{ url_for('admin.chapters', doctor_id=doctor.id) }}" class="btn-primary px-4 py-2 rounded">الشابترات</a>
+                    <a href="{{ url_for('admin.edit_doctor', doctor_id=doctor.id) }}" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded">تعديل</a>
+                    <form method="POST" action="{{ url_for('admin.delete_doctor', doctor_id=doctor.id) }}" class="inline" onsubmit="return confirm('هل أنت متأكد من حذف هذا الدكتور؟')">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">حذف</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <p class="text-xl text-gray-400">لا يوجد دكاترة. ابدأ بإضافة دكتور!</p>
+    </div>
+{% endif %}
+{% endblock %}

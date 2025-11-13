@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل الدرس{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="{{ url_for('admin.lessons', chapter_id=lesson.chapter_id) }}" class="text-[#00e676] hover:underline">← العودة للدروس</a>
+</div>
+
+<div class="max-w-2xl mx-auto">
+    <div class="card p-8 rounded-lg">
+        <h2 class="text-3xl font-bold mb-6">تعديل: {{ lesson.title }}</h2>
+        
+        <form method="POST" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.title.label }}</label>
+                {{ form.title(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.title.errors %}
+                    {% for error in form.title.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.video_url.label }}</label>
+                {{ form.video_url(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]", placeholder="https://www.youtube.com/watch?v=...") }}
+                <p class="text-sm text-gray-400 mt-1">أدخل رابط YouTube أو اتركه فارغاً</p>
+            </div>
+
+            {% if lesson.files %}
+                <div class="mb-4">
+                    <label class="block text-gray-300 mb-2">الملفات الحالية</label>
+                    <div class="space-y-2">
+                        {% for file in lesson.files %}
+                            <div class="p-3 bg-[#1a1a2e] rounded">
+                                <span>{{ file.file_name }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">رفع ملفات جديدة من الجهاز</label>
+                <input type="file" name="files" multiple class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]">
+                <p class="text-sm text-gray-400 mt-1">يمكنك اختيار أكثر من ملف (PDF, DOCX, PPT, ZIP, إلخ)</p>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-2">{{ form.file_urls.label }}</label>
+                {{ form.file_urls(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]", rows=4, placeholder="https://example.com/file1.pdf\nhttps://example.com/file2.docx") }}
+                <p class="text-sm text-gray-400 mt-1">أدخل روابط الملفات الجديدة (رابط واحد في كل سطر)</p>
+            </div>
+
+            <button type="submit" class="btn-success w-full py-3 rounded-lg font-semibold">حفظ التعديلات</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

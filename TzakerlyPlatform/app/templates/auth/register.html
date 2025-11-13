@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء حساب جديد{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="card p-8 rounded-lg">
+        <h2 class="text-3xl font-bold mb-6 text-center">إنشاء حساب جديد</h2>
+        
+        <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.full_name.label }}</label>
+                {{ form.full_name(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.full_name.errors %}
+                    {% for error in form.full_name.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.email.label }}</label>
+                {{ form.email(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.email.errors %}
+                    {% for error in form.email.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.phone.label }}</label>
+                {{ form.phone(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.phone.errors %}
+                    {% for error in form.phone.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.total_grade.label }}</label>
+                {{ form.total_grade(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.total_grade.errors %}
+                    {% for error in form.total_grade.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">الكلية</label>
+                <input type="text" value="كلية العلوم" disabled class="w-full px-4 py-2 rounded-lg bg-[#0f3460] border border-[#0f3460] text-gray-400">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">الجامعة</label>
+                <input type="text" value="جامعة الإسكندرية" disabled class="w-full px-4 py-2 rounded-lg bg-[#0f3460] border border-[#0f3460] text-gray-400">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">{{ form.password.label }}</label>
+                {{ form.password(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.password.errors %}
+                    {% for error in form.password.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-2">{{ form.confirm_password.label }}</label>
+                {{ form.confirm_password(class="w-full px-4 py-2 rounded-lg bg-[#1a1a2e] border border-[#0f3460] text-white focus:outline-none focus:border-[#00e676]") }}
+                {% if form.confirm_password.errors %}
+                    {% for error in form.confirm_password.errors %}
+                        <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn-success w-full py-3 rounded-lg font-semibold">إنشاء حساب</button>
+        </form>
+
+        <p class="text-center mt-4 text-gray-400">
+            لديك حساب بالفعل؟ <a href="{{ url_for('auth.login') }}" class="text-[#00e676] hover:underline">تسجيل الدخول</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

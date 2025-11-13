@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tzakerly - منصة تعليمية{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: #1a1a2e;
+            color: #ffffff;
+        }
+        .btn-primary {
+            background-color: #0d47a1;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #1565c0;
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background-color: #00e676;
+            color: #1a1a2e;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            background-color: #00c853;
+            transform: translateY(-2px);
+        }
+        .card {
+            background-color: #16213e;
+            border: 1px solid #0f3460;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.2);
+        }
+        .sidebar {
+            background-color: #0f3460;
+        }
+        .nav-link:hover {
+            background-color: #1a1a2e;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen">
+    <nav class="bg-[#0f3460] shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('main.home') }}" class="text-2xl font-bold text-white">
+                        Tzakerly <span class="text-[#00e676]">📚</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.is_admin() or current_user.is_sub_admin() %}
+                            <a href="{{ url_for('admin.dashboard') }}" class="text-white hover:text-[#00e676] px-3 py-2 rounded-md">لوحة التحكم</a>
+                        {% else %}
+                            <a href="{{ url_for('student.subjects') }}" class="text-white hover:text-[#00e676] px-3 py-2 rounded-md">المواد</a>
+                        {% endif %}
+                        <a href="{{ url_for('admin.profile') }}" class="text-white hover:text-[#00e676] px-3 py-2 rounded-md">الملف الشخصي</a>
+                        <a href="{{ url_for('auth.logout') }}" class="text-white hover:text-[#00e676] px-3 py-2 rounded-md">تسجيل الخروج</a>
+                        <span class="text-[#00e676]">{{ current_user.full_name }}</span>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="text-white hover:text-[#00e676] px-3 py-2 rounded-md">تسجيل الدخول</a>
+                        <a href="{{ url_for('auth.register') }}" class="bg-[#00e676] text-[#1a1a2e] px-4 py-2 rounded-md font-semibold hover:bg-[#00c853]">إنشاء حساب</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                {% for category, message in messages %}
+                    <div class="p-4 rounded-lg mb-4 {% if category == 'success' %}bg-green-900 text-green-100{% elif category == 'danger' %}bg-red-900 text-red-100{% else %}bg-blue-900 text-blue-100{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-[#0f3460] mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-white">تم إنشاء المنصة بواسطة طلاب كلية العلوم ❤️</p>
+            <p class="text-gray-400 text-sm mt-2">© 2025 Tzakerly - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

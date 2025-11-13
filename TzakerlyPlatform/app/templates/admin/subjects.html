@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة المواد{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <a href="{{ url_for('admin.dashboard') }}" class="text-[#00e676] hover:underline">← العودة للوحة التحكم</a>
+    <a href="{{ url_for('admin.add_subject') }}" class="btn-success px-6 py-2 rounded-lg">إضافة مادة جديدة +</a>
+</div>
+
+<h1 class="text-4xl font-bold mb-8">إدارة المواد</h1>
+
+{% if subjects %}
+    <div class="grid md:grid-cols-2 gap-6">
+        {% for subject in subjects %}
+            <div class="card p-6 rounded-lg">
+                <h3 class="text-2xl font-semibold mb-3 text-[#00e676]">{{ subject.name }}</h3>
+                <p class="text-gray-400 mb-4">{{ subject.description or 'لا يوجد وصف' }}</p>
+                <div class="flex gap-3">
+                    <a href="{{ url_for('admin.doctors', subject_id=subject.id) }}" class="btn-primary px-4 py-2 rounded">الدكاترة</a>
+                    <a href="{{ url_for('admin.edit_subject', subject_id=subject.id) }}" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded">تعديل</a>
+                    <form method="POST" action="{{ url_for('admin.delete_subject', subject_id=subject.id) }}" class="inline" onsubmit="return confirm('هل أنت متأكد من حذف هذه المادة؟')">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">حذف</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <p class="text-xl text-gray-400">لا توجد مواد. ابدأ بإضافة مادة جديدة!</p>
+    </div>
+{% endif %}
+{% endblock %}

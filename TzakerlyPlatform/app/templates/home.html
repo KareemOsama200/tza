@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Tzakerly - الصفحة الرئيسية{% endblock %}
+
+{% block content %}
+<div class="text-center py-16">
+    <h1 class="text-5xl font-bold mb-6 text-white">
+        مرحباً بك في <span class="text-[#00e676]">Tzakerly</span>
+    </h1>
+    <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+        منصة تعليمية مخصصة لطلاب كلية العلوم – جامعة الإسكندرية
+        <br>
+        شاهد المحاضرات، حمل الملفات، وتفوق في دراستك
+    </p>
+    
+    <div class="grid md:grid-cols-3 gap-8 mt-12 mb-16">
+        <div class="card p-6 rounded-lg">
+            <div class="text-4xl mb-4">📚</div>
+            <h3 class="text-xl font-semibold mb-2">مواد متنوعة</h3>
+            <p class="text-gray-400">جميع المواد الدراسية متاحة مع محاضرات مختلف الدكاترة</p>
+        </div>
+        <div class="card p-6 rounded-lg">
+            <div class="text-4xl mb-4">🎥</div>
+            <h3 class="text-xl font-semibold mb-2">فيديوهات تعليمية</h3>
+            <p class="text-gray-400">شاهد المحاضرات والشروحات في أي وقت ومن أي مكان</p>
+        </div>
+        <div class="card p-6 rounded-lg">
+            <div class="text-4xl mb-4">📥</div>
+            <h3 class="text-xl font-semibold mb-2">ملفات دراسية</h3>
+            <p class="text-gray-400">حمل الملفات والمذكرات والأمتحانات السابقة</p>
+        </div>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <a href="{% if current_user.is_admin() or current_user.is_sub_admin() %}{{ url_for('admin.dashboard') }}{% else %}{{ url_for('student.subjects') }}{% endif %}" class="btn-success inline-block px-8 py-4 rounded-lg text-xl font-semibold">
+            ابدأ المذاكرة الآن 🚀
+        </a>
+    {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn-success inline-block px-8 py-4 rounded-lg text-xl font-semibold">
+            ابدأ المذاكرة الآن 🚀
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

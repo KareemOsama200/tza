@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ doctor.name }} - الشابترات{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="{{ url_for('student.doctors', subject_id=doctor.subject_id) }}" class="text-[#00e676] hover:underline">← العودة للدكاترة</a>
+</div>
+
+<h1 class="text-4xl font-bold mb-4">{{ doctor.name }}</h1>
+<p class="text-gray-400 mb-8">{{ doctor.subject.name }}</p>
+
+<h2 class="text-2xl font-semibold mb-6">الشابترات</h2>
+
+{% if doctor.chapters %}
+    <div class="space-y-4">
+        {% for chapter in doctor.chapters %}
+            <div class="card p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-4 text-[#00e676]">{{ chapter.title }}</h3>
+                {% if chapter.lessons %}
+                    <div class="space-y-2">
+                        {% for lesson in chapter.lessons %}
+                            <a href="{{ url_for('student.lesson', lesson_id=lesson.id) }}" class="block p-3 bg-[#1a1a2e] rounded hover:bg-[#0f3460] transition">
+                                <div class="flex items-center justify-between">
+                                    <span>{{ lesson.title }}</span>
+                                    <span class="text-[#00e676]">→</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-400">لا توجد دروس في هذا الشابتر</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <p class="text-xl text-gray-400">لا توجد شابترات متاحة</p>
+    </div>
+{% endif %}
+{% endblock %}

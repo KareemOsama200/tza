@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الدروس - {{ chapter.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <a href="{{ url_for('admin.chapters', doctor_id=chapter.doctor_id) }}" class="text-[#00e676] hover:underline">← العودة للشابترات</a>
+    <a href="{{ url_for('admin.add_lesson', chapter_id=chapter.id) }}" class="btn-success px-6 py-2 rounded-lg">إضافة درس +</a>
+</div>
+
+<h1 class="text-4xl font-bold mb-4">{{ chapter.title }}</h1>
+<h2 class="text-2xl font-semibold mb-8 text-gray-400">الدروس</h2>
+
+{% if chapter.lessons %}
+    <div class="space-y-4">
+        {% for lesson in chapter.lessons %}
+            <div class="card p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3 text-[#00e676]">{{ lesson.title }}</h3>
+                {% if lesson.video_url %}
+                    <p class="text-sm text-gray-400 mb-3">🎥 فيديو متاح</p>
+                {% endif %}
+                {% if lesson.files %}
+                    <p class="text-sm text-gray-400 mb-3">📄 {{ lesson.files|length }} ملف مرفق</p>
+                {% endif %}
+                <div class="flex gap-3">
+                    <a href="{{ url_for('admin.edit_lesson', lesson_id=lesson.id) }}" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded">تعديل</a>
+                    <form method="POST" action="{{ url_for('admin.delete_lesson', lesson_id=lesson.id) }}" class="inline" onsubmit="return confirm('هل أنت متأكد من حذف هذا الدرس؟')">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">حذف</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <p class="text-xl text-gray-400">لا توجد دروس. ابدأ بإضافة درس!</p>
+    </div>
+{% endif %}
+{% endblock %}

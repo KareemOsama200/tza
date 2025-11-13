@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الشابترات - {{ doctor.name }}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <a href="{{ url_for('admin.doctors', subject_id=doctor.subject_id) }}" class="text-[#00e676] hover:underline">← العودة للدكاترة</a>
+    <a href="{{ url_for('admin.add_chapter', doctor_id=doctor.id) }}" class="btn-success px-6 py-2 rounded-lg">إضافة شابتر +</a>
+</div>
+
+<h1 class="text-4xl font-bold mb-4">{{ doctor.name }}</h1>
+<h2 class="text-2xl font-semibold mb-8 text-gray-400">الشابترات</h2>
+
+{% if doctor.chapters %}
+    <div class="space-y-4">
+        {% for chapter in doctor.chapters %}
+            <div class="card p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-3 text-[#00e676]">{{ chapter.title }}</h3>
+                <div class="flex gap-3">
+                    <a href="{{ url_for('admin.lessons', chapter_id=chapter.id) }}" class="btn-primary px-4 py-2 rounded">الدروس</a>
+                    <a href="{{ url_for('admin.edit_chapter', chapter_id=chapter.id) }}" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded">تعديل</a>
+                    <form method="POST" action="{{ url_for('admin.delete_chapter', chapter_id=chapter.id) }}" class="inline" onsubmit="return confirm('هل أنت متأكد من حذف هذا الشابتر؟')">
+                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">حذف</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-16">
+        <p class="text-xl text-gray-400">لا توجد شابترات. ابدأ بإضافة شابتر!</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <a href="{{ url_for('student.chapters', doctor_id=lesson.chapter.doctor_id) }}" class="text-[#00e676] hover:underline">← العودة للشابترات</a>
+</div>
+
+<h1 class="text-3xl font-bold mb-8">{{ lesson.title }}</h1>
+
+{% if lesson.video_url %}
+    <div class="mb-8">
+        <div class="card p-4 rounded-lg">
+            {% if 'youtube.com' in lesson.video_url or 'youtu.be' in lesson.video_url %}
+                {% set video_id = lesson.video_url.split('v=')[-1].split('&')[0] if 'v=' in lesson.video_url else lesson.video_url.split('/')[-1] %}
+                <div class="relative" style="padding-bottom: 56.25%;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full rounded-lg"
+                        src="https://www.youtube.com/embed/{{ video_id }}" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            {% else %}
+                <video controls class="w-full rounded-lg">
+                    <source src="{{ lesson.video_url }}" type="video/mp4">
+                    المتصفح لا يدعم تشغيل الفيديو
+                </video>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+
+{% if lesson.files %}
+    <div class="card p-6 rounded-lg">
+        <h2 class="text-2xl font-semibold mb-4">الملفات المرفقة</h2>
+        <div class="space-y-3">
+            {% for file in lesson.files %}
+                <a href="{{ url_for('student.download_file', file_id=file.id) }}" class="flex items-center justify-between p-4 bg-[#1a1a2e] rounded hover:bg-[#0f3460] transition">
+                    <div class="flex items-center">
+                        <span class="text-2xl ml-3">📄</span>
+                        <div>
+                            <p class="font-semibold">{{ file.file_name }}</p>
+                            <p class="text-sm text-gray-400">{{ file.file_type.upper() }}</p>
+                        </div>
+                    </div>
+                    <span class="text-[#00e676]">تحميل ↓</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+{% else %}
+    <div class="card p-6 rounded-lg text-center">
+        <p class="text-gray-400">لا توجد ملفات مرفقة لهذا الدرس</p>
+    </div>
+{% endif %}
+{% endblock %}
